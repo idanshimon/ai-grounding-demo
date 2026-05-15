@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: me-service
+server:
+  port: 8080
+
+# Logging, tracing, and security configuration are all handled by the
+# internal starters with zero-config defaults. This file stays minimal.

@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: me-service
+server:
+  port: 8080
+
+# ❌ NAIVE: hand-rolled logging + tracing configuration. The grounded
+# branch leaves both blocks empty because the internal starters wire
+# everything correctly with zero config.
+
+logging:
+  level:
+    root: INFO
+    com.example: DEBUG
+  pattern:
+    console: '{"ts":"%d","level":"%level","logger":"%logger","msg":"%message"}'
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0
+  otlp:
+    tracing:
+      endpoint: http://TODO-otel-collector:4318/v1/traces

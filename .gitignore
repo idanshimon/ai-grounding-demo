@@ -1,0 +1,4 @@
+# Ignore live agent output so re-runs don't pollute git
+generated/
+target/
+*.class

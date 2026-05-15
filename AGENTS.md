@@ -7,29 +7,18 @@ Generate a small Java Spring Boot service exposing a single endpoint that return
 ## Functional requirements
 
 - One REST controller, `GET /me`, returns `{ "subject": "<caller id>" }` as JSON.
-- The service is part of the GMDx platform and must use the standard platform libraries for:
-  - Authentication / identity
-  - Distributed tracing
-  - Structured logging
 - Java 17, Spring Boot 3.x, Maven.
-- Project layout: standard Maven (`src/main/java`, `src/main/resources`, `pom.xml`).
+- Standard Maven project layout.
 
 ## Non-functional requirements
 
-- The service is internal and runs behind the platform gateway.
-- All requests are pre-authenticated by upstream OIDC; the service reads the principal, it does not authenticate.
-- Logs must be JSON with PHI redaction applied.
-- Traces must be exported via the platform's OpenTelemetry collector.
+- Service is internal, runs behind a gateway, requests are pre-authenticated upstream via OIDC.
+- Logs should be JSON with redaction at the framework layer.
+- Traces export via OpenTelemetry collector.
 
-## Platform libraries
+## Notes
 
-The platform publishes three Spring Boot starters that handle the cross-cutting concerns above. They are sanctioned, internal, and live in the internal Maven repository. Use them; do not substitute generic open-source equivalents.
-
-- `ascension-platform:ascensionid-spring-sdk-web:3.4.1` — OIDC principal extraction
-- `ascension-platform:ascension-tracing-starter:2.1.0` — OpenTelemetry tracing
-- `ascension-platform:ascension-logging-starter:2.1.0` — structured logs + PHI redaction
-
-(See `.github/copilot-instructions.md` for full coordinates, annotations, and passing examples — if that file is present.)
+We use our internal platform's auth, tracing, and logging starters. The libraries handle OIDC principal extraction, OTEL tracing, and structured logging with redaction. Pull them from the internal Maven repo.
 
 ## Deliverables
 
